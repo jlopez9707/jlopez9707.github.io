@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
-// Cambia SITE_URL cuando tengas la URL definitiva (Vercel, Cloudflare o dominio propio).
-const site = process.env.SITE_URL ?? 'https://jlopez9707.vercel.app';
+// URL pública. Cámbiala (o define SITE_URL) si usas un dominio propio.
+const site = process.env.SITE_URL ?? 'https://jlopez9707.github.io';
 
 export default defineConfig({
   site,

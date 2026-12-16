@@ -31,15 +31,12 @@ npx astro check  # comprobación de tipos
 La sección "Proyectos" y su enlace en el menú aparecen solos cuando hay al menos un proyecto publicado.
 Las páginas se generan en `/proyectos/mi-proyecto/` y `/en/projects/mi-proyecto/`.
 
-## Variables de entorno
+## Publicación (GitHub Pages)
+
+Cada push a `main` ejecuta `.github/workflows/deploy.yml`, que compila y publica en
+**https://jlopez9707.github.io**.
 
 | Variable | Uso |
 |---|---|
-| `SITE_URL` | URL pública (canonical, sitemap, hreflang). Por defecto `https://jlopez9707.vercel.app` |
-| `PUBLIC_WEB3FORMS_KEY` | Clave gratuita de [Web3Forms](https://web3forms.com) para activar el formulario de contacto. Sin ella solo se muestran email y redes. |
-
-## Despliegue (Vercel)
-
-1. Importa el repo `jlopez9707/portfolio` en vercel.com (detecta Astro automáticamente).
-2. Añade las variables de entorno de arriba.
-3. Cada push a `main` publica una nueva versión.
+| `SITE_URL` | URL pública (canonical, sitemap, hreflang). Por defecto `https://jlopez9707.github.io`. Cámbiala si usas dominio propio. |
+| `PUBLIC_WEB3FORMS_KEY` | Clave gratuita de [Web3Forms](https://web3forms.com) para activar el formulario de contacto. Créala como secreto del repo en *Settings → Secrets and variables → Actions*. Sin ella solo se muestran email y redes. |
