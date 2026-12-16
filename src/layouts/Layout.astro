@@ -62,6 +62,15 @@ const jsonLd = {
       const stored = localStorage.getItem('theme');
       const dark = stored ? stored === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
       document.documentElement.classList.toggle('dark', dark);
+
+      // Animaciones: solo si el usuario no pide reducir movimiento. Si el script de
+      // animaciones no llega a cargar, se retira la clase para no dejar nada oculto.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('anim-ready');
+        setTimeout(() => {
+          if (!window.__animReady) document.documentElement.classList.remove('anim-ready');
+        }, 2500);
+      }
     </script>
   </head>
   <body
@@ -72,5 +81,8 @@ const jsonLd = {
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      import '../scripts/animations';
+    </script>
   </body>
 </html>

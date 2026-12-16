@@ -13,10 +13,42 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Transición suave entre páginas (View Transitions entre documentos, sin JS) */
+@view-transition {
+  navigation: auto;
+}
+
+/* Estado inicial de lo que se anima. Solo aplica con .anim-ready (ver Layout). */
+.anim-ready [data-hero],
+.anim-ready [data-hero="actions"] > *,
+.anim-ready [data-word],
+.anim-ready [data-reveal],
+.anim-ready [data-reveal-item] {
+  opacity: 0;
+}
+.anim-ready [data-hero="actions"] {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Cambio de tema: revelado circular desde el botón */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 section[id] {

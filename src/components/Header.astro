@@ -66,7 +66,8 @@ const links = [
       </button>
       <a
         href={`${home}#contacto`}
-        class="hidden rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-500 sm:inline-block"
+        data-magnetic
+        class="hidden rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-500 sm:inline-block"
       >
         {t.nav.cta}
       </a>
@@ -75,8 +76,28 @@ const links = [
 </header>
 
 <script>
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  const button = document.getElementById('theme-toggle');
+
+  function toggleTheme() {
     const dark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', dark ? 'dark' : 'light');
+  }
+
+  button?.addEventListener('click', () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduce) return toggleTheme();
+
+    // Revelado circular del nuevo tema desde el botón.
+    const r = button.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(toggleTheme);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    });
   });
 </script>

@@ -9,16 +9,21 @@ const t = useTranslations(Astro.props.lang);
 <section id="proceso" class="border-t border-neutral-200 bg-neutral-50 py-24 dark:border-neutral-800 dark:bg-neutral-900/40">
   <div class="mx-auto max-w-6xl px-5">
     <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} />
-    <ol class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="relative mt-14">
+      <div aria-hidden="true" class="absolute top-0 right-0 left-0 hidden h-px bg-neutral-200 lg:block dark:bg-neutral-800">
+        <div data-scroll-line="x" data-scroll-target="#proceso" class="h-full origin-left bg-brand-500"></div>
+      </div>
+      <ol class="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group data-stagger="0.12">
       {
         t.process.steps.map((step, i) => (
-          <li>
+          <li data-reveal-item class="lg:pt-6">
             <span class="text-sm font-semibold text-brand-600 dark:text-brand-400">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="mt-2 text-lg font-semibold text-neutral-900 dark:text-white">{step.title}</h3>
             <p class="mt-2 leading-relaxed text-neutral-600 dark:text-neutral-400">{step.text}</p>
           </li>
         ))
       }
-    </ol>
+      </ol>
+    </div>
   </div>
 </section>

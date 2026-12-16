@@ -3,38 +3,56 @@ import { profile, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const t = useTranslations(Astro.props.lang);
+// El titular se parte en palabras al generar la página para animarlas una a una.
+const words = t.hero.title.split(' ');
 ---
 
 <section class="relative overflow-hidden">
-  <div
-    aria-hidden="true"
-    class="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-96 max-w-3xl rounded-full bg-brand-500/20 blur-3xl"
-  >
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 -top-40 flex justify-center">
+    <div data-hero-glow class="h-96 w-full max-w-3xl rounded-full bg-brand-500/20 blur-3xl"></div>
   </div>
   <div class="relative mx-auto max-w-6xl px-5 pt-24 pb-20 sm:pt-32 sm:pb-28">
     <p
+      data-hero="badge"
       class="inline-flex items-center gap-2 rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
     >
-      <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+      <span class="relative flex h-2 w-2">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-brand-500 opacity-75 motion-safe:animate-ping"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-500"></span>
+      </span>
       {t.hero.badge}
     </p>
-    <p class="mt-6 text-lg font-medium text-neutral-600 dark:text-neutral-400">
+    <p data-hero="role" class="mt-6 text-lg font-medium text-neutral-600 dark:text-neutral-400">
       {profile.name} · {t.hero.role}
     </p>
-    <h1 class="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-balance text-neutral-900 sm:text-6xl dark:text-white">
-      {t.hero.title}
+    <h1
+      class="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-balance text-neutral-900 sm:text-6xl dark:text-white"
+      aria-label={t.hero.title}
+    >
+      {
+        words.map((w, i) => (
+          <>
+            <span data-word aria-hidden="true" class="inline-block">{w}</span>
+            {i < words.length - 1 && ' '}
+          </>
+        ))
+      }
     </h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{t.hero.subtitle}</p>
-    <div class="mt-10 flex flex-wrap gap-3">
+    <p data-hero="subtitle" class="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
+      {t.hero.subtitle}
+    </p>
+    <div data-hero="actions" class="mt-10 flex flex-wrap gap-3">
       <a
         href="#contacto"
-        class="rounded-lg bg-brand-600 px-5 py-3 font-medium text-white shadow-sm transition hover:bg-brand-500"
+        data-magnetic
+        class="rounded-lg bg-brand-600 px-5 py-3 font-medium text-white shadow-sm shadow-brand-600/30 transition-colors hover:bg-brand-500"
       >
         {t.hero.primary}
       </a>
       <a
         href="#servicios"
-        class="rounded-lg border border-neutral-300 px-5 py-3 font-medium text-neutral-800 transition hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-900"
+        data-magnetic
+        class="rounded-lg border border-neutral-300 px-5 py-3 font-medium text-neutral-800 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-900"
       >
         {t.hero.secondary}
       </a>
