@@ -15,8 +15,8 @@ const hasProjects = (await getProjects(lang)).length > 0;
 
 const links = [
   { href: `${home}#servicios`, label: t.nav.services },
-  { href: `${home}#proceso`, label: t.nav.process },
   ...(hasProjects ? [{ href: `${home}#proyectos`, label: t.nav.projects }] : []),
+  { href: `${home}#proceso`, label: t.nav.process },
   { href: `${home}#sobre-mi`, label: t.nav.about },
 ];
 ---

@@ -36,9 +36,36 @@ const alternates = {
       {project.data.demo && <a href={project.data.demo} target="_blank" rel="noopener" class="text-brand-600 hover:underline dark:text-brand-400">{t.projects.demo} ↗</a>}
       {project.data.repo && <a href={project.data.repo} target="_blank" rel="noopener" class="text-brand-600 hover:underline dark:text-brand-400">{t.projects.repo} ↗</a>}
     </div>
-    {project.data.cover && <Image src={project.data.cover} alt="" class="mt-10 w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" />}
+    {project.data.cover && <Image src={project.data.cover} alt="" widths={[800, 1600]} sizes="(min-width: 768px) 768px, 100vw" class="mt-10 w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" loading="eager" />}
     <div class="prose-project mt-10">
       <Content />
     </div>
+    {
+      project.data.gallery.length > 0 && (
+        <div
+          class:list={[
+            'mt-14 grid gap-6',
+            project.data.galleryLayout === 'phone' ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1',
+          ]}
+          data-reveal-group
+        >
+          {project.data.gallery.map((g) => (
+            <figure data-reveal-item>
+              <Image
+                src={g.src}
+                alt={g.alt}
+                widths={project.data.galleryLayout === 'phone' ? [300, 600] : [800, 1600]}
+                sizes={project.data.galleryLayout === 'phone' ? '(min-width: 640px) 240px, 50vw' : '(min-width: 768px) 768px, 100vw'}
+                class:list={[
+                  'w-full border border-neutral-200 dark:border-neutral-800',
+                  project.data.galleryLayout === 'phone' ? 'rounded-3xl' : 'rounded-xl',
+                ]}
+              />
+              <figcaption class="mt-2 text-sm text-neutral-500">{g.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
   </article>
 </Layout>

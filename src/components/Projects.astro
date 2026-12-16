@@ -15,7 +15,7 @@ const projects = await getProjects(lang);
     <section id="proyectos" class="border-t border-neutral-200 py-24 dark:border-neutral-800">
       <div class="mx-auto max-w-6xl px-5">
         <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} />
-        <div class="mt-14 grid gap-8 [perspective:1200px] md:grid-cols-2" data-reveal-group>
+        <div class="mt-14 grid gap-8 [perspective:1200px] md:grid-cols-2 lg:grid-cols-3" data-reveal-group>
           {projects.map((p) => (
             <a
               href={`${routes.projects[lang]}${projectSlug(p.id)}/`}
@@ -24,7 +24,7 @@ const projects = await getProjects(lang);
               class="group overflow-hidden rounded-2xl border border-neutral-200 transition-[border-color,box-shadow] duration-300 hover:border-brand-500/60 hover:shadow-xl hover:shadow-brand-500/10 dark:border-neutral-800"
             >
               {p.data.cover && (
-                <Image src={p.data.cover} alt="" class="aspect-video w-full object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
+                <Image src={p.data.cover} alt="" class="aspect-video w-full object-cover object-top" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
               )}
               <div class="p-6">
                 <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">{p.data.title}</h3>

@@ -21,6 +21,9 @@ const projects = defineCollection({
       lang: z.enum(['es', 'en']),
       stack: z.array(z.string()).default([]),
       cover: image().optional(),
+      /** Capturas que se muestran bajo el texto. `phone` = capturas verticales de móvil. */
+      gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      galleryLayout: z.enum(['desktop', 'phone']).default('desktop'),
       demo: z.url().optional(),
       repo: z.url().optional(),
       order: z.number().default(100),
