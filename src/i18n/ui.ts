@@ -16,7 +16,7 @@ export const profile = {
 export const stack = [
   'TypeScript', 'React', 'Next.js', 'Vue', 'Node.js', 'NestJS',
   'Laravel', 'PHP', '.NET', 'C#', 'Python', 'FastAPI',
-  'Flutter', 'React Native', 'PostgreSQL', 'MySQL', 'MongoDB',
+  'Flutter', 'React Native', 'Unity', 'Godot', 'PostgreSQL', 'MySQL', 'MongoDB',
   'Tailwind CSS', 'Docker', 'Git', 'Azure',
 ];
 
@@ -24,7 +24,7 @@ const es = {
   meta: {
     title: 'Javier López · Desarrollador Fullstack | Software a la medida',
     description:
-      'Desarrollo software a la medida para negocios: aplicaciones web, apps móviles, APIs, integraciones y automatización con IA. Desarrollador Fullstack freelance.',
+      'Desarrollo software a la medida para negocios: aplicaciones web, móviles y de escritorio, APIs, integraciones, automatización con IA y videojuegos. Desarrollador Fullstack freelance.',
   },
   nav: {
     services: 'Servicios',
@@ -41,7 +41,7 @@ const es = {
     role: 'Desarrollador Fullstack',
     title: 'Software a la medida que hace crecer tu negocio',
     subtitle:
-      'Diseño y desarrollo aplicaciones web, apps móviles e integraciones hechas para tu forma de trabajar, no al revés. De la idea a producción, con comunicación clara en cada paso.',
+      'Diseño y desarrollo aplicaciones web, móviles y de escritorio, integraciones y videojuegos hechos para tu forma de trabajar, no al revés. De la idea a producción, con comunicación clara en cada paso.',
     primary: 'Cuéntame tu proyecto',
     secondary: 'Ver servicios',
   },
@@ -61,6 +61,11 @@ const es = {
         text: 'Aplicaciones Android e iOS con Flutter o React Native, con funcionamiento offline cuando lo necesitas.',
       },
       {
+        icon: 'desktop',
+        title: 'Aplicaciones de escritorio',
+        text: 'Programas para Windows, macOS y Linux: herramientas internas, puntos de venta y software que trabaja con hardware o sin conexión.',
+      },
+      {
         icon: 'api',
         title: 'APIs e integraciones',
         text: 'Conecto tus sistemas: pasarelas de pago, TPV/POS, CRMs, ERPs y servicios de terceros para que los datos fluyan solos.',
@@ -69,6 +74,11 @@ const es = {
         icon: 'ai',
         title: 'Automatización e IA',
         text: 'Asistentes y chatbots (WhatsApp, web) y automatizaciones que eliminan trabajo repetitivo y atienden a tus clientes 24/7.',
+      },
+      {
+        icon: 'game',
+        title: 'Videojuegos y experiencias interactivas',
+        text: 'Juegos con Unity y Godot: educativos, promocionales, gamificación para tu marca o prototipos para validar una idea.',
       },
     ],
   },
@@ -146,7 +156,7 @@ const en: UI = {
   meta: {
     title: 'Javier López · Fullstack Developer | Custom Software',
     description:
-      'I build custom software for businesses: web applications, mobile apps, APIs, integrations and AI automation. Freelance Fullstack Developer.',
+      'I build custom software for businesses: web, mobile and desktop applications, APIs, integrations, AI automation and video games. Freelance Fullstack Developer.',
   },
   nav: {
     services: 'Services',
@@ -163,7 +173,7 @@ const en: UI = {
     role: 'Fullstack Developer',
     title: 'Custom software that helps your business grow',
     subtitle:
-      'I design and build web applications, mobile apps and integrations tailored to the way you work, not the other way around. From idea to production, with clear communication at every step.',
+      'I design and build web, mobile and desktop applications, integrations and games tailored to the way you work, not the other way around. From idea to production, with clear communication at every step.',
     primary: 'Tell me about your project',
     secondary: 'See services',
   },
@@ -183,6 +193,11 @@ const en: UI = {
         text: 'Android and iOS apps with Flutter or React Native, working offline when you need it.',
       },
       {
+        icon: 'desktop',
+        title: 'Desktop applications',
+        text: 'Software for Windows, macOS and Linux: internal tools, point-of-sale systems and apps that work with hardware or offline.',
+      },
+      {
         icon: 'api',
         title: 'APIs & integrations',
         text: 'I connect your systems: payment gateways, POS, CRMs, ERPs and third-party services so data flows automatically.',
@@ -191,6 +206,11 @@ const en: UI = {
         icon: 'ai',
         title: 'Automation & AI',
         text: 'Assistants and chatbots (WhatsApp, web) and automations that remove repetitive work and serve your customers 24/7.',
+      },
+      {
+        icon: 'game',
+        title: 'Games & interactive experiences',
+        text: 'Games built with Unity and Godot: educational, promotional, brand gamification or prototypes to validate an idea.',
       },
     ],
   },
