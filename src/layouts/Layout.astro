@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { profile, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Ruta de esta misma página en cada idioma, p. ej. { es: '/', en: '/en/' } */
+  alternates: Record<Lang, string>;
+  title?: string;
+  description?: string;
+}
+
+const { lang, alternates, title, description } = Astro.props;
+const t = useTranslations(lang);
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: t.hero.role,
+  url: Astro.site?.toString(),
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.github, profile.linkedin],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonical} />
+    {
+      Object.entries(alternates).map(([l, path]) => (
+        <link rel="alternate" hreflang={l} href={new URL(path, Astro.site)} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.es, Astro.site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <script is:inline>
+      // Aplica el tema antes de pintar para evitar parpadeo.
+      const stored = localStorage.getItem('theme');
+      const dark = stored ? stored === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    </script>
+  </head>
+  <body
+    class="bg-white text-neutral-800 antialiased dark:bg-neutral-950 dark:text-neutral-200 font-sans min-h-screen flex flex-col"
+  >
+    <Header lang={lang} alternates={alternates} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import { profile, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-neutral-200 py-10 text-sm text-neutral-500 dark:border-neutral-800">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 sm:flex-row">
+    <p>© {year} {profile.name}. {t.footer.rights}</p>
+    <div class="flex gap-5">
+      <a href={profile.github} target="_blank" rel="noopener" class="hover:text-neutral-900 dark:hover:text-white">GitHub</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener" class="hover:text-neutral-900 dark:hover:text-white">LinkedIn</a>
+      <a href={`mailto:${profile.email}`} class="hover:text-neutral-900 dark:hover:text-white">Email</a>
+    </div>
+  </div>
+</footer>

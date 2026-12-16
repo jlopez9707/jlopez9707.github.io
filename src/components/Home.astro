@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Process from './Process.astro';
+import Projects from './Projects.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import { routes, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+
+<Layout lang={lang} alternates={routes.home}>
+  <Hero lang={lang} />
+  <Services lang={lang} />
+  <Process lang={lang} />
+  <Projects lang={lang} />
+  <About lang={lang} />
+  <Contact lang={lang} />
+</Layout>

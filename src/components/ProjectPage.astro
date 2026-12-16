@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { profile, routes, useTranslations, type Lang } from '../i18n/ui';
+import { getProjects, projectSlug } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const lang = project.data.lang;
+const t = useTranslations(lang);
+const slug = projectSlug(project.id);
+const { Content } = await render(project);
+
+// Enlace al otro idioma: la versión traducida si existe, si no la portada.
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const translated = (await getProjects(other)).some((p) => projectSlug(p.id) === slug);
+const alternates = {
+  [lang]: `${routes.projects[lang]}${slug}/`,
+  [other]: translated ? `${routes.projects[other]}${slug}/` : routes.home[other],
+} as Record<Lang, string>;
+---
+
+<Layout lang={lang} alternates={alternates} title={`${project.data.title} · ${profile.shortName}`} description={project.data.summary}>
+  <article class="mx-auto max-w-3xl px-5 py-20">
+    <a href={`${routes.home[lang]}#proyectos`} class="text-sm text-neutral-500 hover:text-neutral-900 dark:hover:text-white">← {t.projects.back}</a>
+    <h1 class="mt-6 text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">{project.data.title}</h1>
+    <p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">{project.data.summary}</p>
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {project.data.stack.map((s) => <li class="rounded-md bg-neutral-100 px-2 py-1 text-xs dark:bg-neutral-800">{s}</li>)}
+    </ul>
+    <div class="mt-6 flex gap-4 text-sm font-medium">
+      {project.data.demo && <a href={project.data.demo} target="_blank" rel="noopener" class="text-brand-600 hover:underline dark:text-brand-400">{t.projects.demo} ↗</a>}
+      {project.data.repo && <a href={project.data.repo} target="_blank" rel="noopener" class="text-brand-600 hover:underline dark:text-brand-400">{t.projects.repo} ↗</a>}
+    </div>
+    {project.data.cover && <Image src={project.data.cover} alt="" class="mt-10 w-full rounded-2xl border border-neutral-200 dark:border-neutral-800" />}
+    <div class="prose-project mt-10">
+      <Content />
+    </div>
+  </article>
+</Layout>

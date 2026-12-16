@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import { routes, useTranslations, type Lang } from '../i18n/ui';
+import { getProjects, projectSlug } from '../lib/projects';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+---
+
+{
+  projects.length > 0 && (
+    <section id="proyectos" class="border-t border-neutral-200 py-24 dark:border-neutral-800">
+      <div class="mx-auto max-w-6xl px-5">
+        <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} />
+        <div class="mt-14 grid gap-8 md:grid-cols-2">
+          {projects.map((p) => (
+            <a
+              href={`${routes.projects[lang]}${projectSlug(p.id)}/`}
+              class="group overflow-hidden rounded-2xl border border-neutral-200 transition hover:border-brand-500/60 dark:border-neutral-800"
+            >
+              {p.data.cover && (
+                <Image src={p.data.cover} alt="" class="aspect-video w-full object-cover" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" />
+              )}
+              <div class="p-6">
+                <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">{p.data.title}</h3>
+                <p class="mt-2 text-neutral-600 dark:text-neutral-400">{p.data.summary}</p>
+                <ul class="mt-4 flex flex-wrap gap-2">
+                  {p.data.stack.map((s) => (
+                    <li class="rounded-md bg-neutral-100 px-2 py-1 text-xs text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">{s}</li>
+                  ))}
+                </ul>
+                <span class="mt-5 inline-block text-sm font-medium text-brand-600 group-hover:underline dark:text-brand-400">
+                  {t.projects.viewCase} →
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
